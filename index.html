@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mavi - Centro de Neurociência, Diagnóstico e Inovação</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a4b8c;
+            --secondary: #2c6bc0;
+            --accent: #4a90e2;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --text: #333;
+            --text-light: #6c757d;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header e Navegação */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .btn-agendar {
+            background-color: var(--success);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-agendar:hover {
+            background-color: #218838;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 75, 140, 0.8), rgba(26, 75, 140, 0.9)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 160px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--light);
+            transform: translateY(-3px);
+        }
+        
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        /* Polos Section */
+        .polos {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .polos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .polo-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .polo-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .polo-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .polo-content {
+            padding: 25px;
+        }
+        
+        .polo-content h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .polo-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        /* Áreas de Atuação */
+        .areas {
+            padding: 80px 0;
+        }
+        
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .area-card {
+            background-color: var(--light);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .area-card:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .area-card:hover h3 {
+            color: white;
+        }
+        
+        .area-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .area-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                margin-bottom: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header e Navegação -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Mavi<span>Neuro</span></a>
+            
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#">Página inicial</a></li>
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="#">Áreas de Atuação</a></li>
+                    <li><a href="#">Polos do Instituto</a></li>
+                    <li><a href="#" class="btn-agendar">Agendar Atendimento</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Mavi - Centro de Neurociência, Diagnóstico e Inovação</h1>
+            <p>Neurociência que cuida, estética que transforma, ciência que inova.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Agende Online</a>
+                <a href="#" class="btn btn-outline">Conheça Nossos Serviços</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Polos Section -->
+    <section class="polos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossos Polos</h2>
+                <p>Conheça nossas unidades especializadas em neurociência e tratamentos inovadores</p>
+            </div>
+            
+            <div class="polos-grid">
+                <div class="polo-card">
+                    <div class="polo-img" style="background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="polo-content">
+                        <h3>Polo de Pesquisa e Desenvolvimento</h3>
+                        <p>Equipes multidisciplinares avançam descobertas sobre o sistema nervoso. Criamos novas terapias e tecnologias para o tratamento de doenças neurológicas.</p>
+                        <a href="#" class="btn btn-outline" style="color: var(--primary); border-color: var(--primary);">Saiba Mais</a>
+                    </div>
+                </div>
+                
+                <div class="polo-card">
+                    <div class="polo-img" style="background-image: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="polo-content">
+                        <h3>Polo de Diagnóstico Neurológico</h3>
+                        <p>Diagnóstico de precisão utilizando neuroimagenologia, neurofisiologia e métodos computacionais avançados.</p>
+                        <a href="#" class="btn btn-outline" style="color: var(--primary); border-color: var(--primary);">Saiba Mais</a>
+                    </div>
+                </div>
+                
+                <div class="polo-card">
+                    <div class="polo-img" style="background-image: url('polo_estetico.JPG.jpg');"></div>
+                    <div class="polo-content">
+                        <h3>Polo Estético e Tratamento da Dor</h3>
+                        <p>Neurociência celular e estética aplicações de procedimentos minimamente invasivos, cuidado das síndromes crônicas e facial.</p>
+                        <a href="#" class="btn btn-outline" style="color: var(--primary); border-color: var(--primary);">Saiba Mais</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Áreas de Atuação -->
+    <section class="areas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossas Áreas de Atuação Científica</h2>
+                <p>Atuamos em diversas frentes da neurociência para oferecer o melhor tratamento e pesquisa</p>
+            </div>
+            
+            <div class="areas-grid">
+                <div class="area-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Neurociência Celular e Molecular</h3>
+                </div>
+                
+                <div class="area-card">
+                    <i class="fas fa-mind-share"></i>
+                    <h3>Neurociência Cognitiva</h3>
+                </div>
+                
+                <div class="area-card">
+                    <i class="fas fa-stethoscope"></i>
+                    <h3>Neurociência Clínica</h3>
+                </div>
+                
+                <div class="area-card">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Neuroengenharia</h3>
+                </div>
+                
+                <div class="area-card">
+                    <i class="fas fa-laptop-medical"></i>
+                    <h3>Neurolmagem</h3>
+                </div>
+                
+                <div class="area-card">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>Neurociência Sistêmica</h3>
+                </div>
+                
+                <div class="area-card">
+                    <i class="fas fa-people-arrows"></i>
+                    <h3>Neurociência Comportamental</h3>
+                </div>
+                
+                <div class="area-card">
+                    <i class="fas fa-baby"></i>
+                    <h3>Neurociência do Desenvolvimento</h3>
+                </div>
+                
+                <div class="area-card">
+                    <i class="fas fa-wave-square"></i>
+                    <h3>Neurofisiologia</h3>
+                </div>
+                
+                <div class="area-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Neurociência Computacional</h3>
+                </div>                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Instituto Mavi</h4>
+                    <p>Centro de Neurociência, Diagnóstico e Inovação Terapêutica</p>
+                    <p>Neurociência que cuida, estética que transforma, ciência que inova.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#">Página Inicial</a></li>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Áreas de Atuação</a></li>
+                        <li><a href="#">Polos do Instituto</a></li>
+                        <li><a href="#">Agendar Atendimento</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Endereço: Rua Exemplo, 123</li>
+                        <li><i class="fas fa-phone"></i> Telefone: (11) 9999-9999</li>
+                        <li><i class="fas fa-envelope"></i> Email: contato@mavineuro.com</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Instituto Mavi - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu toggle para mobile
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+        
+        // Scroll suave para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Fechar menu mobile após clicar em um link
+                    document.querySelector('nav').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
